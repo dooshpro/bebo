@@ -12,7 +12,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/calendar.css">
+  <link rel="stylesheet" href="css/settings.css">
 </head>
 
 <body>
@@ -22,11 +25,11 @@
       <header>
         <h1 class="logo">bebo.</h1>
         <div class="header-actions">
-          <button class="icon-btn" onclick="navTo('settings')">
+          <button class="icon-btn" data-nav="settings">
             <img src="icon/set.png" alt="settings" class="custom-icon">
           </button>
-          <button class="icon-btn" onclick="navTo('calender')">
-            <img src="icon/cal.png" alt="calender" class="custom-icon">
+          <button class="icon-btn" data-nav="calendar">
+            <img src="icon/cal.png" alt="calendar" class="custom-icon">
           </button>
         </div>
       </header>
@@ -37,37 +40,37 @@
         <div class="illustration">
           <img id="cat-image" src="cat/lut.png" alt="" class="cat-illustration">
         </div>
-        <button id="quick-action-btn" class="pill-btn" onclick="handleQuickAction()">set up data</button>
+        <button id="quick-action-btn" class="pill-btn">set up data</button>
       </main>
       <footer>
         <div id="week-strip" class="week-strip"></div>
       </footer>
     </section>
 
-    <section id="screen-calender" class="screen">
+    <section id="screen-calendar" class="screen">
       <header>
-        <button class="icon-btn" onclick="navTo('dashboard')">
+        <button class="icon-btn" data-nav="dashboard">
           <img src="icon/back.png" alt="back" class="custom-icon">
         </button>
-        <button class="icon-btn" onclick="navTo('settings')">
+        <button class="icon-btn" data-nav="settings">
           <img src="icon/set.png" alt="settings" class="custom-icon">
         </button>
       </header>
       <div class="scrollable-content">
         <div class="month-header">
-          <button id="prev-month-btn" class="nav-arrow" onclick="changeMonth(-1)">
+          <button id="prev-month-btn" class="nav-arrow">
             <img src="icon/prev.png" alt="previous month">
           </button>
-          <h2 id="calender-month-title" class="month-title">Month Year</h2>
-          <button id="next-month-btn" class="nav-arrow" onclick="changeMonth(1)">
+          <h2 id="calendar-month-title" class="month-title">Month Year</h2>
+          <button id="next-month-btn" class="nav-arrow">
             <img src="icon/next.png" alt="next month">
           </button>
         </div>
         <div class="weekday-row">
           <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
         </div>
-        <div id="calender-grid" class="calender-grid"></div>
-        <div class="calender-key">
+        <div id="calendar-grid" class="calendar-grid"></div>
+        <div class="calendar-key">
           <p class="key-title">keys -></p>
           <p><span class="key-dot pink-bg"></span> period</p>
           <p><span class="key-dot blue-bg"></span> fertile window</p>
@@ -79,7 +82,7 @@
 
     <section id="screen-settings" class="screen">
       <header>
-        <button class="icon-btn" onclick="navTo('dashboard')">
+        <button class="icon-btn" data-nav="dashboard">
           <img src="icon/back.png" alt="back" class="custom-icon">
         </button>
         <h2 class="page-title">preferences</h2>
@@ -92,11 +95,11 @@
             <h3>cycle lengths</h3>
             <div class="input-group">
               <label for="setting-period-length">period duration (days)</label>
-              <input type="number" id="setting-period-length" min="1" max="10" value="5" onchange="saveSettings()">
+              <input type="number" id="setting-period-length" min="1" max="10" value="5">
             </div>
             <div class="input-group">
               <label for="setting-cycle-length">cycle length (days)</label>
-              <input type="number" id="setting-cycle-length" min="20" max="45" value="28" onchange="saveSettings()">
+              <input type="number" id="setting-cycle-length" min="20" max="45" value="28">
             </div>
           </div>
 
@@ -105,18 +108,18 @@
             <p class="settings-desc">tap every day of bleeding to build your history.</p>
             <div class="settings-cal-wrapper">
               <div class="settings-month-header">
-                <button class="nav-arrow" onclick="changeSettingsMonth(-1)">
+                <button class="nav-arrow" id="settings-prev-month-btn">
                   <img src="icon/prev.png" alt="previous">
                 </button>
                 <h4 id="settings-month-title">Month Year</h4>
-                <button class="nav-arrow" id="settings-next-month-btn" onclick="changeSettingsMonth(1)">
+                <button class="nav-arrow" id="settings-next-month-btn">
                   <img src="icon/next.png" alt="next">
                 </button>
               </div>
               <div class="weekday-row">
                 <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
               </div>
-              <div id="settings-calender-grid" class="calender-grid"></div>
+              <div id="settings-calendar-grid" class="calendar-grid"></div>
             </div>
           </div>
         </div>
@@ -126,7 +129,7 @@
           <p class="settings-desc">get a reminder the first time you open bebo each day.</p>
           <div class="toggle-row">
             <span class="toggle-label">enable notifications</span>
-            <label class="switch settings-switch"><input type="checkbox" id="master-notif-toggle" onchange="toggleNotifications()"><span class="slider"></span></label>
+            <label class="switch settings-switch"><input type="checkbox" id="master-notif-toggle"><span class="slider"></span></label>
           </div>
           <div id="sub-notifs" class="sub-notifs off">
             <div class="toggle-row">
@@ -134,14 +137,14 @@
                 <span class="toggle-label">period reminder</span>
                 <span class="toggle-sub">the day before it's due</span>
               </div>
-              <label class="switch settings-switch"><input type="checkbox" id="notif-period" onchange="saveSettings()"><span class="slider"></span></label>
+              <label class="switch settings-switch"><input type="checkbox" id="notif-period"><span class="slider"></span></label>
             </div>
             <div class="toggle-row">
               <div>
                 <span class="toggle-label">fertile window</span>
                 <span class="toggle-sub">the day it starts</span>
               </div>
-              <label class="switch settings-switch"><input type="checkbox" id="notif-fertile" onchange="saveSettings()"><span class="slider"></span></label>
+              <label class="switch settings-switch"><input type="checkbox" id="notif-fertile"><span class="slider"></span></label>
             </div>
           </div>
         </div>
@@ -151,24 +154,24 @@
           <p class="settings-desc" id="sync-desc">share an encrypted link so ur partner can see ur cycle.</p>
           <div id="owner-sync-controls">
             <div class="button-row">
-              <button id="generate-link-btn" class="save-btn" onclick="generatePartnerLink()">generate link</button>
-              <button id="revoke-link-btn" class="save-btn secondary-btn" onclick="revokePartnerLink()" hidden>revoke</button>
+              <button id="generate-link-btn" class="save-btn">generate link</button>
+              <button id="revoke-link-btn" class="save-btn secondary-btn" hidden>revoke</button>
             </div>
             <div id="link-row" class="link-row" hidden>
-              <input type="text" id="sync-link-output" class="link-output" readonly aria-label="partner link" onfocus="this.select()">
-              <button id="copy-link-btn" class="save-btn secondary-btn" onclick="copyPartnerLink()">copy</button>
+              <input type="text" id="sync-link-output" class="link-output" readonly aria-label="partner link">
+              <button id="copy-link-btn" class="save-btn secondary-btn">copy</button>
             </div>
           </div>
-          <button id="disconnect-partner-btn" class="save-btn secondary-btn wide-btn" onclick="disconnectPartner()" hidden>disconnect partner mode</button>
+          <button id="disconnect-partner-btn" class="save-btn secondary-btn wide-btn" hidden>disconnect partner mode</button>
         </div>
 
         <div class="settings-section" id="backup-section">
           <h3>backup & restore</h3>
           <p class="settings-desc">save your data to a file in case you clear your browser history. sync links aren't included.</p>
           <div class="button-row">
-            <button class="save-btn" onclick="exportData()">export</button>
-            <button class="save-btn secondary-btn" onclick="document.getElementById('import-file').click()">import</button>
-            <input type="file" id="import-file" accept=".json" hidden onchange="importData(event)">
+            <button class="save-btn" id="export-btn">export</button>
+            <button class="save-btn secondary-btn" id="import-btn">import</button>
+            <input type="file" id="import-file" accept=".json" hidden>
           </div>
         </div>
 
@@ -176,7 +179,7 @@
     </section>
 
   </div>
-  <script src="app.js"></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 
 </html>

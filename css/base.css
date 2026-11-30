@@ -1,0 +1,169 @@
+:root {
+  --bg: #f8f4ec;
+  --txt: #2a3b4c;
+  --txt-light: #7a8999;
+  --blue: #6a9cd2;
+  --pink: #f49eab;
+  --border: #d3ccc0;
+  --dynamic: #6a9cd2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background-color: #e0dcd3;
+  color: var(--txt);
+  font-family: 'Gaegu', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.app-wrapper {
+  width: 100%;
+  max-width: 420px;
+  height: 100dvh;
+  background-color: var(--bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+@media (min-width: 450px) {
+  .app-wrapper {
+    height: 90dvh;
+    border: 6px solid var(--border);
+    border-radius: 30px;
+  }
+}
+
+.screen {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 25px 20px;
+  overflow-y: auto;
+}
+
+.screen.active-screen {
+  display: flex;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-shrink: 0;
+  min-height: 44px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border: none;
+  padding: 6px;
+  font-family: inherit;
+  font-size: 1.2rem;
+  color: var(--txt);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.icon-btn:active {
+  opacity: 0.5;
+}
+
+.custom-icon {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+footer {
+  flex-shrink: 0;
+  margin-bottom: 0;
+  padding-bottom: 10px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: transparent;
+}
+
+.dot.pink {
+  background-color: var(--pink);
+}
+
+.dot.blue {
+  background-color: var(--blue);
+}
+
+.dot.today {
+  background-color: var(--txt);
+}
+
+.dot.hollow {
+  border: 1px solid var(--border);
+  width: 4px;
+  height: 4px;
+}
+
+.scrollable-content {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 20px;
+}
+
+.scrollable-content::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-arrow {
+  display: flex;
+  padding: 5px;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-arrow img {
+  width: 24px;
+  height: 24px;
+}
+
+.nav-arrow:disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+}
+
+.pink-bg {
+  background-color: var(--pink);
+}
+
+.blue-bg {
+  background-color: var(--blue);
+}
+

@@ -1,0 +1,113 @@
+.month-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding: 0 5px;
+}
+
+.month-title {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 400;
+}
+
+.weekday-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  width: 100%;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--txt-light);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 25px;
+  width: 100%;
+  text-align: center;
+}
+
+.cal-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  height: 45px;
+  gap: 3px;
+  font-size: 1.25rem;
+  isolation: isolate;
+  z-index: 1;
+}
+
+.cal-day.muted .day-number {
+  color: #c4c4c4;
+}
+
+.cal-day.pink-text .day-number {
+  color: var(--pink);
+}
+
+.cal-day.logged-period .day-number {
+  background-color: var(--pink);
+  color: white;
+}
+
+.cal-day.fertile-day .day-number {
+  color: var(--blue);
+}
+
+.cal-day.ovulation-day .ovulation-circle {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 32px;
+  border: 2px dashed var(--blue);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.calendar-key {
+  margin-top: 40px;
+  padding: 0 10px;
+}
+
+.calendar-key p {
+  margin: 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 1.2rem;
+}
+
+.key-title {
+  color: var(--txt-light);
+}
+
+.calendar-key .key-note {
+  display: block;
+  margin-top: 25px;
+  font-size: 1rem;
+  line-height: 1.2;
+  color: var(--txt-light);
+}
+
+.key-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.key-circle {
+  width: 16px;
+  height: 16px;
+  border: 2px dashed var(--blue);
+  border-radius: 50%;
+}

@@ -1,0 +1,22 @@
+export const STORAGE_KEY = 'bebo-data';
+export const OLD_KEY = 'bebo-period-days';
+export const NOTIF_KEY = 'bebo-last-notif';
+export const MONTH_LIMIT = 12;
+export const LIMITS = { period: { min: 1, max: 10 }, cycle: { min: 20, max: 45 } };
+export const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+export const MAILBOX_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+export const KEY_RE = /^[0-9a-f]{64}$/; // aes-256 key as hex
+export const SYNC_SERVER = 'https://bebo-sync.shvpnd0.workers.dev';
+export const DESTROYED = 'DESTROYED';
+export const SAME_PERIOD_GAP = 5;
+export const FERTILE_BEFORE = 5;
+export const FERTILE_AFTER = 1;
+export const PHASES = {
+  'menstruation': { message: 'taking it easy right now.', color: '#f49eab', image: 'cat/men.png' },
+  'follicular phase': { message: 'your body is building\ntowards ovulation.', color: '#a3c9a8', image: 'cat/fol.png' },
+  'fertile window': { message: 'fertility is building up.', color: '#6a9cd2', image: 'cat/ovu.png' },
+  'ovulation': { message: 'ovulation is likely today.\nfertility is high.', color: '#6a9cd2', image: 'cat/ovu.png' },
+  'luteal phase': { message: 'winding down and\npreparing to reset.', color: '#b5a6d9', image: 'cat/lut.png' },
+  'late': { message: 'taking a little longer\nthis month.', color: '#f2b28c', image: 'cat/lat.png' }
+};
+export const WELCOME = { color: '#6a9cd2', image: 'cat/lut.png' };

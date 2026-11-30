@@ -1,11 +1,37 @@
-const CACHE = 'bebo-v1';
+import { joinFromLink } from "./js/sync/partner";
+
+const CACHE = 'bebo-v2';
 const FONT_CACHE = 'bebo-fonts';
 
 const FILES = [
   './',
   './index.html',
-  './style.css',
-  './app.js',
+  './css/base.css',
+  './css/dashboard.css',
+  './css/calendar.css',
+  './css/settings.css',
+  './js/main.js',
+  './js/config.js',
+  './js/pwa.js',
+  './js/utils/date.js',
+  './js/utils/validate.js',
+  './js/state/store.js',
+  './js/state/commit.js',
+  './js/core/cycle.js',
+  './js/sync/crypto.js',
+  './js/sync/cloud.js',
+  './js/sync/partner.js',
+  './js/features/notifications.js',
+  './js/features/backup.js',
+  './js/ui/nav.js',
+  './js/ui/events.js',
+  './js/ui/dashboard.js',
+  './js/ui/week-strip.js',
+  './js/ui/quick-action.js',
+  './js/ui/calendar.js',
+  './js/ui/settings.js',
+  './js/ui/settings-calendar.js',
+  './js/ui/sync-settings.js',
   './manifest.json',
   './favicon.png',
   './cat/lut.png',
