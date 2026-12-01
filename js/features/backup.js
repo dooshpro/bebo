@@ -1,7 +1,7 @@
-import { LIMITS, MAILBOX_RE } from '../config.js';
+import { LIMITS, SCHEMA_VERSION } from '../config.js';
 import { appData, isPartner } from '../state/store.js';
 import { commit } from '../state/commit.js';
-import { cleanDates, clamp } from '../utils/validate.js';
+import { cleanDates, clamp, cleanLogs } from '../utils/validate.js';
 import { dateKey } from '../utils/date.js';
 import { renderDashboard } from '../ui/dashboard.js';
 import { fillSettingsForm } from '../ui/settings.js';
@@ -11,9 +11,11 @@ export function exportData() {
   if (isPartner()) return;
 
   const backup = {
+    version: SCHEMA_VERSION,
     pastPeriods: appData.periodDays,
     cycleLength: appData.cycleLength,
-    periodLength: appData.periodLength
+    periodLength: appData.periodLength,
+    logs: appData.logs
   };
   const blob = new Blob([JSON.stringify(backup)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -44,9 +46,14 @@ export function importData(event) {
       return;
     }
 
+    if (imported.version > SCHEMA_VERSION) {
+      alert('that backup is from a newer version of bebo. update the app first.');
+      return;
+    }
     appData.periodDays = cleanDates(imported.pastPeriods);
     appData.cycleLength = clamp(imported.cycleLength, LIMITS.cycle, 28);
     appData.periodLength = clamp(imported.periodLength, LIMITS.period, 5);
+    if (imported.logs !== undefined) appData.logs = cleanLogs(imported.logs);
     commit();
     fillSettingsForm();
     renderSettingsCalendar();

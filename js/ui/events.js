@@ -4,6 +4,8 @@ import { changeMonth } from './calendar.js';
 import { changeSettingsMonth, toggleDay } from './settings-calendar.js';
 import { saveSettings, toggleNotifications } from './settings.js';
 import { generatePartnerLink, revokePartnerLink, copyPartnerLink, disconnectPartner } from './sync-settings.js';
+import { openLogSheet, closeLogSheet, toggleChip } from './log-sheet.js';
+import { dateKey } from '../utils/date.js';
 import { exportData, importData } from '../features/backup.js';
 
 const $ = id => document.getElementById(id);
@@ -15,6 +17,16 @@ export function bindEvents() {
   });
 
   $('quick-action-btn').addEventListener('click', handleQuickAction);
+  $('log-btn').addEventListener('click', () => openLogSheet(dateKey(new Date())));
+  $('sheet-backdrop').addEventListener('click', closeLogSheet);
+  $('sheet-done-btn').addEventListener('click', closeLogSheet);
+  $('sheet-panel').addEventListener('click', event => {
+    const chip = event.target.closest('.chip');
+    if (chip) toggleChip(chip);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeLogSheet();
+  });
   $('prev-month-btn').addEventListener('click', () => changeMonth(-1));
   $('next-month-btn').addEventListener('click', () => changeMonth(1));
   $('settings-prev-month-btn').addEventListener('click', () => changeSettingsMonth(-1));

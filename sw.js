@@ -1,6 +1,7 @@
 import { joinFromLink } from "./js/sync/partner";
+import { guardCatImage } from "./js/ui/dashboard";
 
-const CACHE = 'bebo-v2';
+const CACHE = 'bebo-v3';
 const FONT_CACHE = 'bebo-fonts';
 
 const FILES = [
@@ -10,6 +11,7 @@ const FILES = [
   './css/dashboard.css',
   './css/calendar.css',
   './css/settings.css',
+  './css/log-sheet.css',
   './js/main.js',
   './js/config.js',
   './js/pwa.js',
@@ -18,6 +20,7 @@ const FILES = [
   './js/state/store.js',
   './js/state/commit.js',
   './js/core/cycle.js',
+  './js/core/logs.js',
   './js/sync/crypto.js',
   './js/sync/cloud.js',
   './js/sync/partner.js',
@@ -29,6 +32,7 @@ const FILES = [
   './js/ui/week-strip.js',
   './js/ui/quick-action.js',
   './js/ui/calendar.js',
+  './js/ui/log-sheet.js',
   './js/ui/settings.js',
   './js/ui/settings-calendar.js',
   './js/ui/sync-settings.js',

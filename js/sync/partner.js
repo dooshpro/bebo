@@ -31,6 +31,7 @@ export function joinFromLink() {
   if (hasOwnData && !confirm('this device will switch to partner mode and its own cycle data will be removed. export a backup first if you want to keep it. continue?')) return;
 
   appData.periodDays = [];
+  appData.logs = {};
   appData.periodLength = 5;
   appData.cycleLength = 28;
   appData.sync = { role: 'partner', mailbox, key };
@@ -52,7 +53,7 @@ export async function pullFromCloud() {
       leavePartnerMode();
       return false;
     }
-    
+
     const data = text ? await decryptData(text, appData.sync.key) : null;
     if (!data) return false;
     appData.periodDays = cleanDates(data.pastPeriods);

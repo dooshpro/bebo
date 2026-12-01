@@ -1,4 +1,4 @@
-import { DATE_RE, MAILBOX_RE, KEY_RE } from '../config.js';
+import { DATE_RE, MAILBOX_RE, KEY_RE, MOODS, SYMPTOMS } from '../config.js';
 import { dateKey, parseKey } from './date.js';
 
 export function isDateKey(value) {
@@ -11,6 +11,23 @@ export function cleanDates(list) {
 }
 export function clamp(value, { min, max }, fallback) {
   return Math.min(max, Math.max(min, parseInt(value, 10) || fallback));
+}
+function pick(list, allowed) {
+  if (!Array.isArray(list)) return [];
+  return allowed.filter(item => list.includes(item));
+}
+export function cleanLogs(saved) {
+  const logs = {};
+  if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return logs;
+
+  for (const [key, entry] of Object.entries(saved)) {
+    if (!isDateKey(key) || !entry || typeof entry !== 'object') continue;
+
+    const moods = pick(entry.moods, MOODS);
+    const symptoms = pick(entry.symptoms, SYMPTOMS);
+    if (moods.length || symptoms.length) logs[key] = { moods, symptoms };
+  }
+  return logs;
 }
 export function cleanNotifs(saved) {
   const notifs = saved && typeof saved === 'object' ? saved : {};

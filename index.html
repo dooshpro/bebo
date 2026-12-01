@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/dashboard.css">
   <link rel="stylesheet" href="css/calendar.css">
   <link rel="stylesheet" href="css/settings.css">
+  <link rel="stylesheet" href="css/log-sheet.css">
 </head>
 
 <body>
@@ -40,7 +41,10 @@
         <div class="illustration">
           <img id="cat-image" src="cat/lut.png" alt="" class="cat-illustration">
         </div>
-        <button id="quick-action-btn" class="pill-btn">set up data</button>
+        <div class="action-row">
+          <button id="quick-action-btn" class="pill-btn">set up data</button>
+          <button id="log-btn" class="pill-btn log-pill" hidden>how you feel</button>
+        </div>
       </main>
       <footer>
         <div id="week-strip" class="week-strip"></div>
@@ -178,6 +182,22 @@
       </div>
     </section>
 
+    <div id="log-sheet" class="sheet" hidden>
+      <div id="sheet-backdrop" class="sheet-backdrop"></div>
+      <div id="sheet-panel" class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+        <div class="sheet-body">
+          <h3 id="sheet-title" class="sheet-title">how are you feeling?</h3>
+          <p id="sheet-date" class="sheet-date">today</p>
+          <h4 class="sheet-label">mood</h4>
+          <div id="mood-chips" class="chip-group"></div>
+          <h4 class="sheet-label">symptoms</h4>
+          <div id="symptom-chips" class="chip-group"></div>
+        </div>
+        <div class="sheet-footer">
+          <button id="sheet-done-btn" class="save-btn wide-btn">done</button>
+        </div>
+      </div>
+    </div>
   </div>
   <script type="module" src="js/main.js"></script>
 </body>

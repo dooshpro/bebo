@@ -1,6 +1,8 @@
 import { PHASES, WELCOME } from '../config.js';
 import { isPartner } from '../state/store.js';
 import { cycleInfo } from '../core/cycle.js';
+import { hasLog } from '../core/logs.js';
+import { dateKey } from '../utils/date.js';
 import { renderWeekStrip } from './week-strip.js';
 
 function setActionButton(info) {
@@ -9,6 +11,11 @@ function setActionButton(info) {
   document.getElementById('quick-action-btn').innerHTML = `${dot}${label}  <img src="icon/next.png" class="btn-arrow" alt="">`;
 }
 
+function setLogButton() {
+  const button = document.getElementById('log-btn');
+  button.hidden = isPartner();
+  button.textContent = hasLog(dateKey(new Date())) ? 'edit log' : 'how you feel';
+}
 export function renderDashboard() {
   const info = cycleInfo(new Date());
   const look = info ? PHASES[info.phase] : WELCOME;
@@ -22,6 +29,7 @@ export function renderDashboard() {
   document.getElementById('cycle-message').textContent = info ? info.message : empty;
   document.getElementById('cat-image').src = look.image;
   setActionButton(info);
+  setLogButton();
   renderWeekStrip();
 }
 

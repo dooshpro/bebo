@@ -1,6 +1,7 @@
 export const STORAGE_KEY = 'bebo-data';
 export const OLD_KEY = 'bebo-period-days';
 export const NOTIF_KEY = 'bebo-last-notif';
+export const SCHEMA_VERSION = 2;
 export const MONTH_LIMIT = 12;
 export const LIMITS = { period: { min: 1, max: 10 }, cycle: { min: 20, max: 45 } };
 export const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -20,3 +21,5 @@ export const PHASES = {
   'late': { message: 'taking a little longer\nthis month.', color: '#f2b28c', image: 'cat/lat.png' }
 };
 export const WELCOME = { color: '#6a9cd2', image: 'cat/lut.png' };
+export const MOODS = ['happy', 'calm', 'energetic', 'focused', 'sensitive', 'sad', 'anxious', 'irritable', 'stressed', 'tired'];
+export const SYMPTOMS = ['cramps', 'headache', 'bloating', 'back pain', 'tender breasts', 'acne', 'nausea', 'fatigue', 'cravings', 'insomnia', 'spotting', 'dizziness'];
