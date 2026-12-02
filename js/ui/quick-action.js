@@ -1,10 +1,10 @@
-import { appData, isPartner } from '../state/store.js';
+import { isPartner } from '../state/store.js';
 import { commit } from '../state/commit.js';
 import { cycleInfo } from '../core/cycle.js';
+import { addPeriodDay } from '../core/periods.js';
 import { dateKey } from '../utils/date.js';
 import { navTo } from './nav.js';
 import { renderDashboard } from './dashboard.js';
-import { copyPartnerLink } from './sync-settings.js';
 
 export function handleQuickAction() {
   if (isPartner()) return;
@@ -14,11 +14,9 @@ export function handleQuickAction() {
     navTo('settings');
     return;
   }
-  const today = dateKey(new Date());
-  if (!appData.periodDays.includes(today)) {
-    appData.periodDays.push(today);
-    appData.periodDays.sort();
+
+  if (addPeriodDay(dateKey(new Date()))) {
     commit();
-    renderDashboard(); 
+    renderDashboard();
   }
 }

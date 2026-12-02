@@ -1,5 +1,6 @@
 import { appData, isPartner } from '../state/store.js';
 import { commit } from '../state/commit.js';
+import { addPeriodDay, removePeriodDay } from '../core/periods.js';
 import { dateKey, monthFromOffset, monthTitle } from '../utils/date.js';
 import { renderDashboard } from './dashboard.js';
 
@@ -17,7 +18,7 @@ export function renderSettingsCalendar() {
   for (let day = 1; day <= daysInMonth; day++) {
     const key = dateKey(new Date(year, month, day));
     const state = appData.periodDays.includes(key) ? 'settings-logged' : 'settings-unlogged';
-    
+
     html += `<div class="settings-cal-day" data-key="${key}"><span class="${state}">${day}</span></div>`;
   }
 
@@ -44,10 +45,9 @@ export function toggleDay(key) {
     return;
   }
   if (isMarked) {
-    appData.periodDays = appData.periodDays.filter(saved => saved !== key);
+    removePeriodDay(key);
   } else {
-    appData.periodDays.push(key);
-    appData.periodDays.sort();
+    addPeriodDay(key);
   }
 
   commit();

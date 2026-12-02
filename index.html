@@ -41,10 +41,7 @@
         <div class="illustration">
           <img id="cat-image" src="cat/lut.png" alt="" class="cat-illustration">
         </div>
-        <div class="action-row">
-          <button id="quick-action-btn" class="pill-btn">set up data</button>
-          <button id="log-btn" class="pill-btn log-pill" hidden>how you feel</button>
-        </div>
+        <button id="quick-action-btn" class="pill-btn">set up data</button>
       </main>
       <footer>
         <div id="week-strip" class="week-strip"></div>
@@ -79,6 +76,10 @@
           <p><span class="key-dot pink-bg"></span> period</p>
           <p><span class="key-dot blue-bg"></span> fertile window</p>
           <p><span class="key-circle"></span> ovulation</p>
+          <p><span class="key-dot mood-bg"></span> mood</p>
+          <p><span class="key-dot symptom-bg"></span> symptoms or pain</p>
+          <p><span class="key-dot note-bg"></span> note</p>
+          <p class="key-note">tap any day up to today to see or edit its log.</p>
           <p class="key-note">these are estimates based on your past cycles. don't rely on them as birth control.</p>
         </div>
       </div>
@@ -188,16 +189,23 @@
         <div class="sheet-body">
           <h3 id="sheet-title" class="sheet-title">how are you feeling?</h3>
           <p id="sheet-date" class="sheet-date">today</p>
+          <h4 class="sheet-label">flow</h4>
+          <div id="flow-chips" class="chip-group"></div>
+          <h4 class="sheet-label">pain</h4>
+          <div id="pain-chips" class="chip-group"></div>
           <h4 class="sheet-label">mood</h4>
           <div id="mood-chips" class="chip-group"></div>
           <h4 class="sheet-label">symptoms</h4>
           <div id="symptom-chips" class="chip-group"></div>
+          <h4 class="sheet-label"><label for="log-note">note</label></h4>
+          <textarea id="log-note" class="sheet-note" rows="3" maxlength="200" placeholder="anything else?"></textarea>
         </div>
         <div class="sheet-footer">
           <button id="sheet-done-btn" class="save-btn wide-btn">done</button>
         </div>
       </div>
     </div>
+
   </div>
   <script type="module" src="js/main.js"></script>
 </body>

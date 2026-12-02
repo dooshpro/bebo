@@ -1,7 +1,8 @@
 import { MONTH_LIMIT } from '../config.js';
-import { appData } from '../state/store.js';
+import { appData, isPartner } from '../state/store.js';
 import { cycleInfo } from '../core/cycle.js';
 import { dateKey, startOfDay, monthFromOffset, monthTitle } from '../utils/date.js';
+import { logDotsHtml } from './log-dots.js';
 
 let monthOffset = 0;
 
@@ -12,12 +13,13 @@ function mutedDay(n) {
 function calendarDay(date) {
   const key = dateKey(date);
   const info = cycleInfo(date);
+  const today = startOfDay(new Date());
   const classes = ['cal-day'];
   let circle = '';
   let dot = '';
 
   if (info && info.phase === 'menstruation') {
-    if (appData.periodDays.includes(key) || date <= startOfDay(new Date())) {
+    if (appData.periodDays.includes(key) || date <= today) {
       classes.push('logged-period');
     } else {
       classes.push('pink-text');
@@ -31,7 +33,17 @@ function calendarDay(date) {
     classes.push('fertile-day');
     dot = '<span class="dot blue"></span>';
   }
-  return `<div class="${classes.join(' ')}">${circle}<span class="day-number">${date.getDate()}</span>${dot}</div>`;
+
+  if (key === dateKey(today)) classes.push('today');
+
+  const inner = `${circle}<span class="day-number">${date.getDate()}</span><span class="dots">${dot}${logDotsHtml(key)}</span>`;
+
+  if (date > today || isPartner()) {
+    return `<div class="${classes.join(' ')}">${inner}</div>`;
+  }
+
+  const label = date.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+  return `<button type="button" class="${classes.join(' ')}" data-key="${key}" aria-label="${label}">${inner}</button>`;
 }
 
 export function renderCalendar() {

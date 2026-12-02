@@ -6,10 +6,17 @@
   --pink: #f49eab;
   --border: #d3ccc0;
   --dynamic: #6a9cd2;
+  --mood: #9d8bd4;
+  --symptom: #e5a24a;
 }
 
 * {
   box-sizing: border-box;
+}
+
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 [hidden] {
@@ -200,4 +207,33 @@ footer {
 
 .wide-btn {
   width: 100%;
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 6px;
+}
+
+.dot.mood,
+.dot.symptom,
+.dot.note {
+  box-shadow: 0 0 0 1px var(--bg);
+}
+
+.dot.mood,
+.mood-bg {
+  background-color: var(--mood);
+}
+
+.dot.symptom,
+.symptom-bg {
+  background-color: var(--symptom);
+}
+
+.dot.note,
+.note-bg {
+  background-color: var(--txt-light);
 }

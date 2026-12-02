@@ -4,11 +4,15 @@ import { changeMonth } from './calendar.js';
 import { changeSettingsMonth, toggleDay } from './settings-calendar.js';
 import { saveSettings, toggleNotifications } from './settings.js';
 import { generatePartnerLink, revokePartnerLink, copyPartnerLink, disconnectPartner } from './sync-settings.js';
-import { openLogSheet, closeLogSheet, toggleChip } from './log-sheet.js';
-import { dateKey } from '../utils/date.js';
+import { openLogSheet, closeLogSheet, toggleChip, saveNote } from './log-sheet.js';
 import { exportData, importData } from '../features/backup.js';
 
 const $ = id => document.getElementById(id);
+
+function openDay(event) {
+  const day = event.target.closest('[data-key]');
+  if (day) openLogSheet(day.dataset.key);
+}
 
 export function bindEvents() {
   document.addEventListener('click', event => {
@@ -17,7 +21,9 @@ export function bindEvents() {
   });
 
   $('quick-action-btn').addEventListener('click', handleQuickAction);
-  $('log-btn').addEventListener('click', () => openLogSheet(dateKey(new Date())));
+  $('week-strip').addEventListener('click', openDay);
+  $('calendar-grid').addEventListener('click', openDay);
+  $('log-note').addEventListener('input', event => saveNote(event.target.value));
   $('sheet-backdrop').addEventListener('click', closeLogSheet);
   $('sheet-done-btn').addEventListener('click', closeLogSheet);
   $('sheet-panel').addEventListener('click', event => {

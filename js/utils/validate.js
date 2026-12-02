@@ -1,4 +1,4 @@
-import { DATE_RE, MAILBOX_RE, KEY_RE, MOODS, SYMPTOMS } from '../config.js';
+import { DATE_RE, MAILBOX_RE, KEY_RE, MOODS, SYMPTOMS, FLOWS, PAINS, NOTE_MAX } from '../config.js';
 import { dateKey, parseKey } from './date.js';
 
 export function isDateKey(value) {
@@ -25,7 +25,13 @@ export function cleanLogs(saved) {
 
     const moods = pick(entry.moods, MOODS);
     const symptoms = pick(entry.symptoms, SYMPTOMS);
-    if (moods.length || symptoms.length) logs[key] = { moods, symptoms };
+    const flow = FLOWS.includes(entry.flow) ? entry.flow : null;
+    const pain = PAINS.includes(entry.pain) ? entry.pain : null;
+    const note = typeof entry.note === 'string' ? entry.note.trim().slice(0, NOTE_MAX) : '';
+
+    if (moods.length || symptoms.length || flow || pain || note) {
+      logs[key] = { moods, symptoms, flow, pain, note };
+    }
   }
   return logs;
 }
