@@ -1,4 +1,4 @@
-const CACHE = 'bebo-v4';
+const CACHE = 'bebo-v5';
 const FONT_CACHE = 'bebo-fonts';
 
 const FILES = [
@@ -13,10 +13,12 @@ const FILES = [
   './js/config.js',
   './js/pwa.js',
   './js/utils/date.js',
+  './js/utils/math.js',
   './js/utils/validate.js',
   './js/state/store.js',
   './js/state/commit.js',
   './js/core/cycle.js',
+  './js/core/analysis.js',
   './js/core/logs.js',
   './js/core/periods.js',
   './js/sync/crypto.js',
@@ -31,7 +33,7 @@ const FILES = [
   './js/ui/quick-action.js',
   './js/ui/calendar.js',
   './js/ui/log-sheet.js',
-  './js/ui/log-dots.js', 
+  './js/ui/log-dots.js',
   './js/ui/settings.js',
   './js/ui/settings-calendar.js',
   './js/ui/sync-settings.js',

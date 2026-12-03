@@ -26,3 +26,18 @@ export const SYMPTOMS = ['cramps', 'headache', 'bloating', 'back pain', 'tender 
 export const FLOWS = ['light', 'medium', 'heavy'];
 export const PAINS = ['mild', 'moderate', 'severe'];
 export const NOTE_MAX = 200;
+export const ANALYSIS = {
+  recentCycles: 12,
+  minCycles: 3,
+  trendCycles: 6,
+  regularSpread: 7,
+  variableSpread: 13,
+  trendGap: 2,
+  typicalCycle: [21, 35],
+  typicalPeriod: [2, 7],
+  minCount: 3,
+  minPatternCycles: 2,
+  minPhaseDays: 3,
+  minRate: 0.4,
+  minLift: 1.5
+};

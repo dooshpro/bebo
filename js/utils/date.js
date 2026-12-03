@@ -14,6 +14,9 @@ export function parseKey(key) {
 export function startOfDay(date) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
+export function addDays(date, n) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + n);
+}
 export function daysBetween(a, b) {
   return Math.round((b - a) / DAY_MS);
 }

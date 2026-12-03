@@ -1,10 +1,7 @@
-import { LIMITS, SAME_PERIOD_GAP, FERTILE_BEFORE, FERTILE_AFTER, PHASES, OLD_KEY } from '../config.js';
+import { LIMITS, SAME_PERIOD_GAP, FERTILE_BEFORE, FERTILE_AFTER, PHASES } from '../config.js';
 import { parseKey, dateKey, startOfDay, daysBetween } from '../utils/date.js';
 import { appData } from '../state/store.js';
-
-function mean(numbers) {
-  return numbers.reduce((sum, n) => sum + n, 0) / numbers.length;
-}
+import { mean } from '../utils/math.js';
 
 export function groupPeriods() {
   const periods = [];
@@ -19,7 +16,7 @@ export function groupPeriods() {
   return periods;
 }
 
-function periodLength(period) {
+export function periodLength(period) {
   return daysBetween(period.start, period.end) + 1;
 }
 
@@ -56,8 +53,7 @@ function phaseOf(cycleDay, cycleLen, periodLen, isLogged) {
   return 'late';
 }
 
-export function cycleInfo(date) {
-  const periods = groupPeriods();
+export function cycleInfo(date, periods = groupPeriods()) {
   const target = startOfDay(date);
   const today = startOfDay(new Date());
   if (!periods.length || target < periods[0].start) return null;
