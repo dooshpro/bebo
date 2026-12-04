@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="css/calendar.css">
   <link rel="stylesheet" href="css/settings.css">
   <link rel="stylesheet" href="css/log-sheet.css">
+  <link rel="stylesheet" href="css/insights.css">
 </head>
 
 <body>
@@ -26,6 +27,9 @@
       <header>
         <h1 class="logo">bebo.</h1>
         <div class="header-actions">
+          <button class="icon-btn" data-nav="insights">
+            <img src="icon/insights.png" alt="insights" class="custom-icon">
+          </button>
           <button class="icon-btn" data-nav="settings">
             <img src="icon/set.png" alt="settings" class="custom-icon">
           </button>
@@ -85,6 +89,17 @@
       </div>
     </section>
 
+    <section id="screen-insights" class="screen">
+      <header>
+        <button class="icon-btn" data-nav="dashboard">
+          <img src="icon/back.png" alt="back" class="custom-icon">
+        </button>
+        <h2 class="page-title">insights</h2>
+        <div class="header-spacer"></div>
+      </header>
+      <div id="insights-content" class="scrollable-content"></div>
+    </section>
+    
     <section id="screen-settings" class="screen">
       <header>
         <button class="icon-btn" data-nav="dashboard">

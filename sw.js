@@ -1,4 +1,4 @@
-const CACHE = 'bebo-v5';
+const CACHE = 'bebo-v6';
 const FONT_CACHE = 'bebo-fonts';
 
 const FILES = [
@@ -9,6 +9,7 @@ const FILES = [
   './css/calendar.css',
   './css/settings.css',
   './css/log-sheet.css',
+  './css/insights.css',
   './js/main.js',
   './js/config.js',
   './js/pwa.js',
@@ -19,6 +20,7 @@ const FILES = [
   './js/state/commit.js',
   './js/core/cycle.js',
   './js/core/analysis.js',
+  './js/core/insights.js',
   './js/core/logs.js',
   './js/core/periods.js',
   './js/sync/crypto.js',
@@ -27,7 +29,9 @@ const FILES = [
   './js/features/notifications.js',
   './js/features/backup.js',
   './js/ui/nav.js',
+  './js/ui/charts.js',
   './js/ui/events.js',
+  './js/ui/insights.js',
   './js/ui/dashboard.js',
   './js/ui/week-strip.js',
   './js/ui/quick-action.js',
@@ -47,6 +51,7 @@ const FILES = [
   './icon/set.png',
   './icon/cal.png',
   './icon/back.png',
+  './icon/insights.png',
   './icon/prev.png',
   './icon/next.png'
 ];

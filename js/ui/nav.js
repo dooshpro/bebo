@@ -1,5 +1,6 @@
 import { renderDashboard } from './dashboard.js';
 import { openCalendar } from './calendar.js';
+import { renderInsights } from './insights.js';
 import { fillSettingsForm } from './settings.js';
 import { openSettingsCalendar } from './settings-calendar.js';
 
@@ -15,6 +16,9 @@ export function navTo(name) {
     openCalendar();
   }
 
+  if (name === 'insights') {
+    renderInsights();
+  }
   if (name === 'settings') {
     fillSettingsForm();
     openSettingsCalendar();

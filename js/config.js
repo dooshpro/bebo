@@ -13,12 +13,12 @@ export const SAME_PERIOD_GAP = 5;
 export const FERTILE_BEFORE = 5;
 export const FERTILE_AFTER = 1;
 export const PHASES = {
-  'menstruation': { message: 'taking it easy right now.', color: '#f49eab', image: 'cat/men.png' },
-  'follicular phase': { message: 'your body is building\ntowards ovulation.', color: '#a3c9a8', image: 'cat/fol.png' },
-  'fertile window': { message: 'fertility is building up.', color: '#6a9cd2', image: 'cat/ovu.png' },
-  'ovulation': { message: 'ovulation is likely today.\nfertility is high.', color: '#6a9cd2', image: 'cat/ovu.png' },
-  'luteal phase': { message: 'winding down and\npreparing to reset.', color: '#b5a6d9', image: 'cat/lut.png' },
-  'late': { message: 'taking a little longer\nthis month.', color: '#f2b28c', image: 'cat/lat.png' }
+  'menstruation': { message: 'taking it easy right now.', color: '#f49eab', image: 'cat/men.png', phrase: 'during your period' },
+  'follicular phase': { message: 'your body is building\ntowards ovulation.', color: '#a3c9a8', image: 'cat/fol.png', phrase: 'in the follicular phase' },
+  'fertile window': { message: 'fertility is building up.', color: '#6a9cd2', image: 'cat/ovu.png', phrase: 'in your fertile window' },
+  'ovulation': { message: 'ovulation is likely today.\nfertility is high.', color: '#6a9cd2', image: 'cat/ovu.png', phrase: 'around ovulation' },
+  'luteal phase': { message: 'winding down and\npreparing to reset.', color: '#b5a6d9', image: 'cat/lut.png', phrase: 'in the luteal phase' },
+  'late': { message: 'taking a little longer\nthis month.', color: '#f2b28c', image: 'cat/lat.png', phrase: 'when your period is late' }
 };
 export const WELCOME = { color: '#6a9cd2', image: 'cat/lut.png' };
 export const MOODS = ['happy', 'calm', 'energetic', 'focused', 'sensitive', 'sad', 'anxious', 'irritable', 'stressed', 'tired'];
